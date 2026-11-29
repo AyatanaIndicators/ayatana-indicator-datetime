@@ -83,7 +83,7 @@ protected:
         g_free(json_parameters);
 
         // wait for it to appear on the bus
-        wait_for_name_owned(m_bus, Bus::Timedate1::BUSNAME);
+        g_assert_true(wait_for_name_owned(m_bus, Bus::Timedate1::BUSNAME, 10000));
     }
 
     bool wait_for_tzid(const std::string& tzid, ayatana::indicator::datetime::Timezone& tz)
